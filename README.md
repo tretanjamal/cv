@@ -5,8 +5,8 @@ Perkenalan narasumber berukuran 16:9 untuk layar, proyektor, dan papan interakti
 ## Cara memakai
 
 1. Buka `index.html` di Chrome atau Edge.
-2. Tekan `A` untuk mengisi nama acara, tempat, dan tanggal, lalu memilih halaman yang tampil.
-3. Tekan `F` untuk layar penuh.
+2. Pilih **Mulai layar penuh** (atau tekan tombol maju pada clicker). Keluar dengan `Esc` atau tombol di kanan bawah.
+3. Tekan `A` untuk mengisi nama acara, tempat, dan tanggal, lalu memilih halaman yang tampil.
 
 | Tombol | Fungsi |
 | --- | --- |
@@ -17,7 +17,7 @@ Perkenalan narasumber berukuran 16:9 untuk layar, proyektor, dan papan interakti
 | `M` | Daftar halaman |
 | `A` | Atur acara |
 | `B` atau `.` | Layar jeda |
-| `F` | Layar penuh |
+| `F` | Masuk atau keluar layar penuh |
 | `Esc` | Tutup demo, QR, atau daftar |
 
 Isian acara juga bisa dibawa lewat tautan:
@@ -61,3 +61,10 @@ halaman/                Satu folder per halaman (html, css, js)
 ## Lisensi pihak ketiga
 
 Dela Gothic One dan Atkinson Hyperlegible Next: SIL Open Font License (teks lisensi di `assets/fonts`). qrcode-generator oleh Kazuhiko Arase: MIT.
+
+## Menerbitkan perubahan
+
+1. Push ke repo `cv`.
+2. Di repo `yukmain`, tab Actions, jalankan **Terbitkan Yuk Main** (atau tunggu pukul 03.00 WIB).
+
+Yuk Main menyimpan salinan CSS dan JS di perangkat pengunjung. Setiap mengubah CSS, JS, atau isi `data/`, ganti semua `?v=3` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.

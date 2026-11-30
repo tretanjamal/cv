@@ -7,12 +7,12 @@
   <meta name="description" content="CV interaktif Jamaluddin (Tretan Jamal), guru Bahasa Inggris dan narasumber digitalisasi pembelajaran dari Sampang, Madura.">
   <meta name="theme-color" content="#0d2a4a">
   <link rel="icon" href="assets/img/ikon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/panggung.css">
+  <link rel="stylesheet" href="assets/css/panggung.css?v=3">
 </head>
 <body>
   <main class="panggung" id="panggung">
     <iframe id="bingkai" title="Isi halaman" allow="fullscreen; autoplay"></iframe>
-    <div class="tirai" id="tirai" aria-hidden="true"></div>
+    <div class="tirai aktif tutup" id="tirai" aria-hidden="true"></div>
 
     <nav class="lintasan" aria-label="Halaman CV">
       <div class="pelari" id="pelari"></div>
@@ -22,9 +22,18 @@
         <button id="maju" aria-label="Halaman berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         <button id="bukaDaftar" aria-label="Daftar halaman" title="Daftar halaman (M)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
         <button id="bukaAtur" aria-label="Atur acara" title="Atur acara (A)"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
-        <button id="layarPenuh" aria-label="Layar penuh" title="Layar penuh (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="penuh" id="layarPenuh" title="Layar penuh (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="labelPenuh">Layar penuh</span></button>
       </div>
     </nav>
+
+    <section class="pembuka" id="pembuka" aria-label="Mulai CV">
+      <div>
+        <h1>Tretan Jamal</h1>
+        <p id="pembukaAcara">CV interaktif</p>
+        <button class="utama" id="mulaiPenuh">Mulai layar penuh</button>
+        <button id="mulaiBiasa">Mulai di jendela ini</button>
+      </div>
+    </section>
 
     <button class="jeda" id="jeda" hidden>Istirahat sebentar. Ketuk untuk lanjut.</button>
   </main>
@@ -63,9 +72,9 @@
     </form>
   </dialog>
 
-  <script src="data/halaman.js"></script>
-  <script src="assets/js/karapan.js"></script>
-  <script src="assets/js/acara.js"></script>
-  <script src="assets/js/panggung.js"></script>
+  <script src="data/halaman.js?v=3"></script>
+  <script src="assets/js/karapan.js?v=3"></script>
+  <script src="assets/js/acara.js?v=3"></script>
+  <script src="assets/js/panggung.js?v=3"></script>
 </body>
 </html>

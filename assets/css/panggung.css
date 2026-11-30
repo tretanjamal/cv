@@ -1,5 +1,5 @@
 /* Panggung: bingkai 16:9, tirai, lintasan karapan, dan kotak dialog. */
-@import url('token.css');
+@import url('token.css?v=3');
 
 html, body { height: 100%; overflow: hidden; background: var(--nila-tua); }
 body { display: grid; place-items: center; font: 400 .3rem/1.35 var(--teks); color: var(--hitam); }
@@ -13,14 +13,27 @@ body { display: grid; place-items: center; font: 400 .3rem/1.35 var(--teks); col
 .tirai i { background: var(--merah); transform: translateY(-101%); margin-right: -1px; }
 .tirai i:nth-child(even) { background: var(--putih); transform: translateY(101%); }
 
+.tirai.tutup i { transform: none !important; }
+
+/* Layar pembuka di depan tirai yang masih tertutup */
+.pembuka { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; }
+.pembuka > div { padding: .7rem 1.1rem .8rem; background: var(--kuning); display: grid; justify-items: center; gap: .24rem; text-align: center; }
+.pembuka h1 { margin: 0; font: 400 1.2rem/1 var(--display); }
+.pembuka p { margin: 0 0 .2rem; font-size: .42rem; max-width: 11rem; }
+.pembuka button { padding: .22rem .6rem; font-size: .4rem; font-weight: 700; border-radius: .6rem; }
+.pembuka .utama { background: var(--nila); color: var(--putih); font-size: .54rem; }
+.pembuka .utama:hover { background: var(--nila-tua); }
+.pembuka #mulaiBiasa { text-decoration: underline; text-underline-offset: .08rem; font-weight: 600; }
+.pembuka :focus-visible { outline-color: var(--hitam); }
+
 /* Lintasan */
 .lintasan { position: absolute; inset: auto 0 0; height: .78rem; background: var(--nila); }
 .lintasan::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: .06rem; background: var(--belang); }
-.pos { position: absolute; left: .4rem; right: 4.4rem; top: .06rem; bottom: 0; display: flex; }
+.pos { position: absolute; left: .4rem; right: 5.85rem; top: .06rem; bottom: 0; display: flex; }
 .pos button {
   flex: 1;
   color: var(--putih);
-  font-size: .22rem;
+  font-size: .21rem;
   font-weight: 500;
   text-align: center;
   white-space: nowrap;
@@ -44,9 +57,13 @@ body { display: grid; place-items: center; font: 400 .3rem/1.35 var(--teks); col
 @keyframes guncang { from { translate: 0 0; } to { translate: 0 -.05rem; } }
 
 .kendali { position: absolute; right: .3rem; top: .06rem; bottom: 0; display: flex; gap: .1rem; align-items: center; }
-.kendali button { width: .72rem; height: .58rem; display: grid; place-items: center; border-radius: .1rem; }
+.kendali .penuh { width: 2.3rem; display: flex; align-items: center; justify-content: center; gap: .12rem; background: var(--kuning); color: var(--hitam); font-size: .25rem; font-weight: 700; white-space: nowrap; }
+.kendali .penuh:hover { background: var(--putih); }
+.kendali button:not(.penuh) { width: .72rem; height: .58rem; display: grid; place-items: center; border-radius: .1rem; }
 .kendali button:hover { background: var(--nila-tua); }
 .kendali svg, .kendali path { width: .34rem; height: .34rem; fill: none; stroke: var(--putih); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.kendali .penuh svg, .kendali .penuh path { stroke: var(--hitam); }
 
 .jeda { position: absolute; inset: 0; width: 100%; background: var(--hitam); color: var(--putih); font: 400 .5rem var(--display); text-align: center; }
 

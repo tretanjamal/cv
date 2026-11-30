@@ -94,8 +94,22 @@
   /* ---------- pintasan ---------- */
   function layarPenuh() {
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    else masukPenuh();
   }
+
+  function masukPenuh() {
+    var akar = document.documentElement;
+    if (!akar.requestFullscreen) return;
+    akar.requestFullscreen({ navigationUI: 'hide' }).then(function () {
+      /* HP dan tablet: kunci ke posisi mendatar bila didukung. */
+      if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape');
+    }).catch(function () { /* ditolak peramban: CV tetap jalan biasa */ });
+  }
+
+  document.addEventListener('fullscreenchange', function () {
+    $('labelPenuh').textContent = document.fullscreenElement ? 'Keluar' : 'Layar penuh';
+  });
+  if (!document.fullscreenEnabled) { $('layarPenuh').hidden = true; $('mulaiPenuh').hidden = true; }
 
   function tombol(key) {
     var k = key.toLowerCase();
@@ -112,6 +126,11 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || daftar.open || atur.open) return;
+    if (!pembuka.hidden) {
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
+      if (['ArrowRight', 'PageDown', ' ', 'Enter', 'f', 'F'].indexOf(e.key) >= 0) { e.preventDefault(); mulai(true); }
+      return;
+    }
     if (!jeda.hidden) { e.preventDefault(); jeda.hidden = true; return; }
     if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
     var arah = ['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0 ? 1 : ['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0 ? -1 : 0;
@@ -210,5 +229,23 @@
   gambarPos();
   var tujuanAwal = location.hash.slice(1);
   var awal = acara.halaman.indexOf(tujuanAwal) >= 0 ? tujuanAwal : acara.halaman[0];
-  requestAnimationFrame(function () { buka(awal, true); });
+  var pembuka = $('pembuka');
+  var pertama = buka(awal, true);
+
+  if (acara.acara) $('pembukaAcara').textContent = acara.acara;
+  /* Pengguna bisa saja sudah layar penuh lewat F11. */
+  if (!document.fullscreenEnabled) $('mulaiBiasa').textContent = 'Mulai';
+
+  async function mulai(penuh) {
+    if (pembuka.hidden) return;
+    pembuka.hidden = true;
+    if (penuh) masukPenuh();
+    await pertama;
+    tirai.classList.remove('tutup');
+    await gerakTirai(false);
+    tirai.classList.remove('aktif');
+  }
+  $('mulaiPenuh').addEventListener('click', function () { mulai(true); });
+  $('mulaiBiasa').addEventListener('click', function () { mulai(false); });
+  (document.fullscreenEnabled ? $('mulaiPenuh') : $('mulaiBiasa')).focus();
 })();
