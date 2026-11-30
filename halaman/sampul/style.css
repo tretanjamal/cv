@@ -1,0 +1,22 @@
+.layar { padding-right: 0; display: flex; align-items: center; }
+.kata { width: 11.1rem; display: grid; gap: .26rem; }
+.salam { font-size: .46rem; font-weight: 600; color: var(--nila); }
+h1 { font-size: 1.5rem; line-height: .95; margin-left: -.05rem; white-space: nowrap; }
+h1 small { display: block; margin: .2rem 0 0 .06rem; font: 600 .46rem var(--teks); letter-spacing: 0; color: var(--teks-redup); }
+.sapaan { font-size: .46rem; line-height: 1.25; max-width: 9.6rem; }
+.peran { margin-top: .16rem; display: grid; gap: .12rem; font-size: .34rem; }
+.peran li { padding-left: .34rem; position: relative; }
+.peran li::before { content: ''; position: absolute; left: 0; top: .04rem; bottom: .04rem; width: .1rem; background: var(--merah); }
+.acara { margin-top: .16rem; padding: .22rem .34rem; background: var(--kuning); justify-self: start; max-width: 10.6rem; }
+.acara b { display: block; font: 400 .4rem/1.2 var(--display); }
+.acara span { font-size: .3rem; }
+
+.kain { position: absolute; left: 12.4rem; right: 0; top: 0; bottom: 0; background: var(--belang); }
+.sosok { position: absolute; left: 11.6rem; right: 0; bottom: .72rem; height: 8.9rem; display: grid; justify-items: center; align-items: end; }
+.sosok img { display: block; max-width: 6.2rem; height: 7.7rem; object-fit: contain; object-position: bottom; transition: rotate .25s var(--luncur), scale .25s var(--luncur); transform-origin: bottom; }
+.sosok:hover img { scale: 1.02; }
+.sosok:active img { rotate: -3deg; }
+.sosok:focus-visible { outline-offset: -.1rem; outline-color: var(--nila); }
+.sosok.berbingkai img { width: 5.4rem; height: 7.2rem; max-width: none; object-fit: cover; object-position: top; border: .14rem solid var(--nila); border-bottom: 0; margin-left: .8rem; }
+.balon { position: absolute; z-index: 1; left: 0; top: .1rem; white-space: nowrap; padding: .22rem .4rem; background: var(--kuning); font: 400 .46rem/1.15 var(--display); }
+.balon::after { content: ''; position: absolute; left: 1.4rem; top: calc(100% - 1px); border: .18rem solid transparent; border-top: .3rem solid var(--kuning); border-right-width: 0; }

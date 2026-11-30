@@ -1,0 +1,11 @@
+.layar { padding: 0; display: grid; grid-template-columns: 10.6rem 1fr; }
+.kiri { padding: .6rem .5rem 0 1rem; }
+.baris { margin-top: .26rem; }
+.baris button { display: grid; grid-template-columns: 1rem 1fr; width: 100%; padding: .1rem .1rem; font-size: .34rem; line-height: 1.2; border-top: .02rem solid var(--tambak); }
+.baris b { color: var(--nila); }
+.baris button:hover { background: var(--tambak); }
+.baris button[aria-current] { background: var(--kuning); font-weight: 600; }
+.sorot { display: grid; align-content: center; padding: .6rem .9rem 1.7rem .8rem; background: var(--kuning); }
+.sorot b { font: 400 1.7rem/1 var(--display); color: var(--merah); }
+.sorot h1 { margin: .3rem 0 .34rem; font-size: .72rem; line-height: 1.14; text-wrap: balance; }
+.sorot p { font-size: .42rem; font-weight: 600; }

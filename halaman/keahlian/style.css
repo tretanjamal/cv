@@ -1,0 +1,8 @@
+.layar { padding: 0; display: grid; grid-template-columns: 10rem 1fr; }
+.daftar { display: grid; align-content: center; padding: 0 0 1.5rem 1rem; gap: .06rem; }
+.daftar button { padding: .22rem 0; font: 400 .6rem/1.15 var(--display); color: var(--nila); transition: translate .25s var(--luncur); }
+.daftar button:hover { color: var(--merah); }
+.daftar button[aria-pressed='true'] { color: var(--merah); translate: .3rem 0; }
+.rinci { display: grid; align-content: center; gap: .6rem; padding: .6rem 1rem 1.7rem .8rem; background: var(--nila); color: var(--putih); }
+.rinci ul { display: grid; gap: .2rem; font-size: .52rem; font-weight: 600; line-height: 1.2; }
+.rinci p { padding-left: .34rem; border-left: .12rem solid var(--kuning); font-size: .38rem; }

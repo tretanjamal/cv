@@ -1,0 +1,57 @@
+/* Dasar untuk setiap halaman di folder halaman/. */
+@import url('token.css');
+
+html, body { height: 100%; overflow: hidden; background: var(--nila-tua); }
+
+body {
+  display: grid;
+  place-items: center;
+  font: 400 .34rem/1.35 var(--teks);
+  color: var(--hitam);
+}
+
+/* Bagian bawah 1.4rem disisakan untuk lintasan karapan. */
+.layar {
+  position: relative;
+  width: 19.2rem;
+  height: 10.8rem;
+  padding: .8rem 1rem 1.5rem;
+  overflow: hidden;
+  background: var(--garam);
+}
+
+h1, h2 { margin: 0; font: 400 1rem/1.05 var(--display); letter-spacing: -.01em; }
+h1 { font-size: .92rem; }
+p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.pilih { display: flex; gap: .14rem; flex-wrap: wrap; }
+.pilih button {
+  padding: .1rem .3rem;
+  border: .03rem solid var(--nila);
+  border-radius: .5rem;
+  font-size: .28rem;
+  font-weight: 600;
+  color: var(--nila);
+}
+.pilih button:hover { background: var(--tambak); }
+.pilih button[aria-pressed='true'] { background: var(--nila); color: var(--putih); }
+
+.kembali {
+  position: absolute;
+  right: .4rem;
+  bottom: .3rem;
+  padding: .12rem .3rem;
+  background: var(--nila);
+  color: var(--putih);
+  font-size: .26rem;
+  text-decoration: none;
+}
+
+/* Satu gerak masuk yang dipakai saat isi berganti karena aksi pengguna. */
+@keyframes ganti { from { opacity: 0; transform: translateX(.4rem); } }
+.ganti { animation: ganti .35s var(--luncur); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

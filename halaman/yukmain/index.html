@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuk Main: semua karya inovasi Tretan Jamal</title>
+  <link rel="stylesheet" href="../../assets/css/dasar.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layar">
+    <section class="kiri">
+      <img class="logo" src="../../assets/img/yukmain/logo-tulisan.webp" alt="Yuk Main, belajar sambil bermain">
+      <h1>Semua karya saya ada di satu alamat: yukmain.id</h1>
+      <p class="ajak">Game edukasi, media interaktif, dan lab maya buatan guru, dari PAUD sampai SMA. Gratis dan tanpa login.</p>
+      <div class="angka" id="angka"></div>
+      <div class="aksi">
+        <button class="utama" id="buka">Buka Yuk Main di sini</button>
+        <button id="besarQr">Tampilkan QR</button>
+      </div>
+    </section>
+    <section class="kanan">
+      <div class="pilih" id="pilih" role="group" aria-label="Jenis karya"></div>
+      <div class="game" id="game"></div>
+    </section>
+    <img class="maskot" src="../../assets/img/yukmain/maskot-hore.webp" alt="">
+
+    <section class="demo" id="demo" hidden aria-label="Yuk Main">
+      <div class="bar">
+        <b id="alamat"></b>
+        <a id="tabBaru" target="_blank" rel="noopener">Buka di tab baru</a>
+        <button id="tutupDemo">Tutup</button>
+      </div>
+      <iframe id="situs" title="yukmain.id" allow="fullscreen; autoplay"></iframe>
+    </section>
+
+    <button class="qr-besar" id="qrBesar" hidden aria-label="Tutup kode QR">
+      <span id="qr"></span>
+      <b>yukmain.id</b>
+      <small>Pindai dengan kamera HP. Ketuk untuk menutup.</small>
+    </button>
+  </div>
+  <script src="../../data/halaman.js"></script>
+  <script src="../../data/yukmain.js"></script>
+  <script src="../../assets/vendor/qrcode.js"></script>
+  <script src="../../assets/js/halaman.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

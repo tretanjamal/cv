@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tebak: fakta atau tipuan</title>
+  <link rel="stylesheet" href="../../assets/css/dasar.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layar" id="layar">
+    <header>
+      <h2>Fakta atau tipuan?</h2>
+      <p>Angkat tangan untuk menjawab.</p>
+      <div class="bulat" id="bulat"></div>
+    </header>
+    <h1 id="teks" aria-live="polite"></h1>
+    <div class="jawab" id="jawab">
+      <button class="fakta" data-jawab="1">Fakta</button>
+      <button class="tipuan" data-jawab="0">Tipuan</button>
+    </div>
+    <div class="buka" id="buka" hidden aria-live="polite">
+      <div class="cap" id="cap"></div>
+      <div><b id="inti"></b><p id="cerita"></p></div>
+      <button id="lanjut">Berikutnya</button>
+    </div>
+  </div>
+  <script src="../../data/halaman.js"></script>
+  <script src="../../data/tebak.js"></script>
+  <script src="../../assets/js/halaman.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

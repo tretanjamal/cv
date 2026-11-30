@@ -1,0 +1,52 @@
+/* Warna, huruf, dan ukuran. 1rem = 100px pada layar 1920x1080. */
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('../fonts/dela-gothic-one.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: block;
+}
+
+:root {
+  --garam: #edf4f7;
+  --tambak: #bfdce8;
+  --merah: #d1122f;
+  --nila: #17406d;
+  --nila-tua: #0d2a4a;
+  --kuning: #f7b500;
+  --hitam: #000;
+  --putih: #fff;
+  --teks-redup: #3b4d5e;
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --teks: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --belang: repeating-linear-gradient(90deg, var(--merah) 0 .42rem, var(--putih) .42rem .84rem);
+  --luncur: cubic-bezier(.7, 0, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: min(calc(100vw / 19.2), calc(100vh / 10.8));
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body { margin: 0; }
+
+button, input { font: inherit; color: inherit; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:focus-visible { outline: .05rem solid var(--kuning); outline-offset: .04rem; }
+
+[hidden] { display: none !important; }

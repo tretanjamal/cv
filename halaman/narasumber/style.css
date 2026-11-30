@@ -1,0 +1,26 @@
+.layar { display: grid; grid-template-rows: auto auto 1fr auto; gap: .28rem; padding-top: .55rem; padding-bottom: 1.4rem; }
+header { display: grid; grid-template-columns: 7.3rem 1fr; gap: .4rem; align-items: center; }
+h1 { font-size: .74rem; }
+.dampak { display: flex; justify-content: space-between; gap: .4rem; }
+.dampak div { max-width: 3rem; font-size: .27rem; line-height: 1.2; }
+.dampak b { display: block; font: 400 .56rem/1.15 var(--display); color: var(--merah); }
+.pilih { flex-wrap: nowrap; justify-content: space-between; gap: .08rem; }
+.pilih button { font-size: .25rem; padding: .1rem .24rem; white-space: nowrap; }
+
+/* Grafik satuan: satu kotak = satu pelatihan */
+.grafik { display: flex; align-items: end; gap: .55rem; border-bottom: .03rem solid var(--nila); }
+.tahun { display: grid; gap: .06rem; justify-items: start; }
+.tahun > span { font-size: .3rem; }
+.tahun > span b { font-weight: 800; }
+.kotak { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, .62rem); gap: .05rem; padding-bottom: .06rem; }
+.kotak button { width: .62rem; height: .62rem; background: var(--nila); transition: background .2s, opacity .2s; }
+.kotak button.redup { background: var(--tambak); }
+.kotak button:hover, .kotak button:focus-visible, .kotak button[aria-current] { background: var(--merah); }
+.rinci { min-height: 1.35rem; padding-right: 3.6rem; }
+.rinci b { display: block; font: 400 .42rem/1.2 var(--display); }
+.rinci span { font-size: .32rem; }
+.buka-tabel { position: absolute; right: 1rem; bottom: 1.75rem; padding: .12rem .32rem; background: var(--nila); color: var(--putih); font-size: .28rem; font-weight: 600; }
+.tabel { position: absolute; inset: 0 0 .78rem; padding: .5rem 1rem .4rem; background: var(--garam); display: grid; grid-template-rows: auto 1fr; gap: .2rem; z-index: 2; }
+.tabel button { justify-self: end; padding: .12rem .32rem; background: var(--nila); color: var(--putih); font-size: .28rem; font-weight: 600; }
+.tabel ol { margin: 0; padding: 0; list-style: none; overflow-y: auto; }
+.tabel li { display: grid; grid-template-columns: 2.7rem 5.4rem 1fr; gap: .3rem; padding: .1rem 0; border-top: .02rem solid var(--tambak); font-size: .28rem; line-height: 1.25; }

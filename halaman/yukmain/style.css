@@ -1,0 +1,40 @@
+/* Warna mengikuti merek Yuk Main: ungu, jingga, kuning. */
+.layar { --ungu: #4a25a8; --jingga: #ff6a13; padding: 0; display: grid; grid-template-columns: 9.6rem 1fr; background: var(--ungu); color: var(--putih); }
+.kiri { padding: .4rem 0 1.6rem 1rem; display: grid; align-content: center; gap: .26rem; }
+.logo { width: 5.9rem; margin-left: -.1rem; }
+h1 { font-size: .72rem; line-height: 1.12; text-wrap: balance; }
+.ajak { font-size: .36rem; max-width: 8.2rem; }
+.angka { display: flex; gap: .55rem; font-size: .28rem; }
+.angka b { display: block; font: 400 .7rem/1.1 var(--display); color: var(--kuning); }
+.aksi { display: flex; gap: .2rem; margin-top: .06rem; }
+.aksi button { padding: .2rem .4rem; border: .04rem solid var(--putih); border-radius: .5rem; font-size: .36rem; font-weight: 700; }
+.aksi .utama { background: var(--kuning); border-color: var(--kuning); color: var(--hitam); }
+.aksi button:hover { background: var(--putih); border-color: var(--putih); color: var(--ungu); }
+
+.kanan { padding: .5rem .6rem 1.4rem .5rem; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .28rem; background: var(--putih); color: var(--hitam); }
+.pilih { flex-wrap: nowrap; }
+.pilih button { padding: .1rem .24rem; font-size: .27rem; white-space: nowrap; border-color: var(--ungu); color: var(--ungu); }
+.pilih button:hover { background: #e9e1fb; }
+.pilih button[aria-pressed='true'] { background: var(--ungu); color: var(--putih); }
+.game { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1.4rem; gap: .14rem; align-content: start; }
+.game button { padding: .14rem .22rem; display: grid; align-content: center; gap: .04rem; border-left: .12rem solid var(--jingga); background: #f4f0fd; line-height: 1.15; transition: translate .2s var(--luncur); }
+.game .mpi { border-color: #1f7cff; }
+.game .lab { border-color: #12a150; }
+.game button:hover { translate: 0 -.06rem; background: #e9e1fb; }
+.game button:focus-visible { outline-color: var(--hitam); }
+.game b { font-size: .31rem; }
+.game span { font-size: .25rem; color: #3f3459; }
+.game i { font-style: normal; white-space: nowrap; }
+.maskot { position: absolute; right: 1.1rem; bottom: .7rem; height: 2.2rem; pointer-events: none; }
+
+.demo { position: absolute; inset: 0 0 .78rem; z-index: 3; display: grid; grid-template-rows: .78rem 1fr; background: var(--putih); color: var(--hitam); }
+.bar { display: flex; align-items: center; gap: .2rem; padding: 0 .4rem; background: var(--ungu); color: var(--putih); font-size: .3rem; }
+.bar b { margin-right: auto; }
+.bar a, .bar button { padding: .08rem .3rem; border: .03rem solid var(--putih); border-radius: .5rem; font-weight: 600; color: inherit; text-decoration: none; }
+.bar a:hover, .bar button:hover { background: var(--putih); color: var(--ungu); }
+.demo iframe { width: 100%; height: 100%; border: 0; }
+
+.qr-besar { position: absolute; inset: 0 0 .78rem; z-index: 3; width: 100%; display: grid; place-content: center; justify-items: center; gap: .16rem; background: var(--kuning); color: var(--hitam); }
+.qr-besar svg { display: block; width: 6.6rem; height: 6.6rem; }
+.qr-besar b { font: 400 1rem/1.1 var(--display); }
+.qr-besar small { font-size: .36rem; }

@@ -1,0 +1,16 @@
+.layar { padding: .7rem 1rem 0; background: var(--tambak); }
+.rinci { height: 2.7rem; display: grid; align-content: start; gap: .16rem; }
+h1 { font-size: .72rem; line-height: 1.12; max-width: 17.2rem; text-wrap: balance; }
+.rinci p { font-size: .42rem; font-weight: 600; color: var(--nila); }
+.kunci { position: absolute; right: 1rem; bottom: .95rem; font-size: .3rem; }
+.rak { position: absolute; left: 0; right: 0; bottom: 1.55rem; height: 5.6rem; padding: 0 1rem; display: flex; align-items: end; gap: .08rem; border-bottom: .26rem solid var(--nila); }
+.rak button { flex: 1; display: grid; place-items: center; transition: translate .25s var(--luncur); }
+.rak button span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-weight: 700; font-size: .32rem; }
+.rak .buku { height: 4.9rem; background: var(--merah); color: var(--putih); border-top: .34rem solid var(--kuning); }
+.rak .buku:nth-of-type(even) { height: 4.5rem; background: var(--nila); }
+.rak .jurnal { height: 4.2rem; background: var(--kuning); }
+.rak .koran { height: 3.9rem; background: var(--putih); border-top: .09rem double var(--hitam); }
+.rak .koran span { font-size: .3rem; }
+.rak button:hover { translate: 0 -.14rem; }
+.rak button[aria-current] { translate: 0 -.36rem; }
+.rak button:focus-visible { outline-color: var(--hitam); }

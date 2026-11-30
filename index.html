@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tretan Jamal: perkenalan narasumber</title>
+  <meta name="description" content="CV interaktif Jamaluddin (Tretan Jamal), guru Bahasa Inggris dan narasumber digitalisasi pembelajaran dari Sampang, Madura.">
+  <meta name="theme-color" content="#0d2a4a">
+  <link rel="icon" href="assets/img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/panggung.css">
+</head>
+<body>
+  <main class="panggung" id="panggung">
+    <iframe id="bingkai" title="Isi halaman" allow="fullscreen; autoplay"></iframe>
+    <div class="tirai" id="tirai" aria-hidden="true"></div>
+
+    <nav class="lintasan" aria-label="Halaman CV">
+      <div class="pelari" id="pelari"></div>
+      <div class="pos" id="pos"></div>
+      <div class="kendali">
+        <button id="mundur" aria-label="Halaman sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="maju" aria-label="Halaman berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="bukaDaftar" aria-label="Daftar halaman" title="Daftar halaman (M)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        <button id="bukaAtur" aria-label="Atur acara" title="Atur acara (A)"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+        <button id="layarPenuh" aria-label="Layar penuh" title="Layar penuh (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </nav>
+
+    <button class="jeda" id="jeda" hidden>Istirahat sebentar. Ketuk untuk lanjut.</button>
+  </main>
+
+  <p class="putar">Putar perangkat ke posisi mendatar agar CV tampil penuh.</p>
+
+  <dialog class="kotak" id="daftar" aria-labelledby="judulDaftar">
+    <div class="kepala"><h2 id="judulDaftar">Daftar halaman</h2><button data-tutup>Tutup</button></div>
+    <div class="petak" id="petak"></div>
+  </dialog>
+
+  <dialog class="kotak" id="atur" aria-labelledby="judulAtur">
+    <form method="dialog" id="formAcara">
+      <div class="kepala"><h2 id="judulAtur">Atur acara</h2><button type="button" data-tutup>Tutup</button></div>
+      <div class="dua">
+        <div>
+          <label>Nama acara<input name="acara" maxlength="90" autocomplete="off" placeholder="Workshop Digitalisasi Pembelajaran"></label>
+          <label>Penyelenggara atau tempat<input name="tempat" maxlength="70" autocomplete="off" placeholder="SMPN 1 Camplong"></label>
+          <label>Tanggal<input name="tanggal" maxlength="40" autocomplete="off" placeholder="31 Oktober 2026"></label>
+          <p class="catatan">Tampil di halaman pertama dan terakhir. Kosongkan bila tidak perlu. Isian disimpan di perangkat ini saja.</p>
+        </div>
+        <div>
+          <div class="paket" id="paket" role="group" aria-label="Pilihan cepat">
+            <button type="button" data-paket="lengkap">Lengkap</button>
+            <button type="button" data-paket="sedang">Sedang</button>
+            <button type="button" data-paket="kilat">Kilat</button>
+          </div>
+          <fieldset id="centang"><legend>Halaman yang ditampilkan</legend></fieldset>
+        </div>
+      </div>
+      <div class="kaki-form">
+        <p class="catatan" id="pesanAtur" role="status"></p>
+        <button type="button" id="salin">Salin tautan</button>
+        <button type="submit" class="utama">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data/halaman.js"></script>
+  <script src="assets/js/karapan.js"></script>
+  <script src="assets/js/acara.js"></script>
+  <script src="assets/js/panggung.js"></script>
+</body>
+</html>

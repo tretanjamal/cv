@@ -1,0 +1,18 @@
+.layar { padding: 0; background: var(--merah); color: var(--putih); display: grid; grid-template-rows: 5rem 1fr; }
+.kata { padding: .3rem 1rem 0; display: grid; align-content: center; gap: .2rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; }
+.arti { font-size: .48rem; }
+ul { display: flex; gap: .7rem; font-size: .36rem; }
+li a { color: inherit; text-underline-offset: .06rem; }
+li b { margin-right: .12rem; }
+.acara { font-size: .32rem; }
+.qr { padding: .4rem 1rem 1.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; background: var(--garam); color: var(--hitam); }
+.qr button { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: .22rem; align-items: center; }
+.qr svg { display: block; width: 2.75rem; height: 2.75rem; border: .05rem solid var(--nila); transition: scale .2s var(--luncur); }
+.qr button:hover svg { scale: 1.04; }
+.qr b { display: block; font: 400 .36rem/1.15 var(--display); }
+.qr span { display: block; font-size: .26rem; line-height: 1.25; margin-top: .08rem; overflow-wrap: anywhere; }
+.besar { position: absolute; inset: 0 0 .78rem; width: 100%; z-index: 3; display: grid; place-content: center; justify-items: center; gap: .16rem; background: var(--kuning); color: var(--hitam); }
+.besar svg { display: block; width: 6.8rem; height: 6.8rem; }
+.besar b { font: 400 .9rem/1.1 var(--display); }
+.besar small { font-size: .36rem; }

@@ -1,0 +1,22 @@
+.layar { display: grid; grid-template-rows: auto 1fr 3rem; gap: .3rem; background: var(--kuning); }
+header { display: flex; align-items: baseline; gap: .4rem; }
+header h2 { font-size: .5rem; }
+header p { font-size: .36rem; }
+.bulat { margin-left: auto; display: flex; gap: .16rem; }
+.bulat button { width: .6rem; height: .6rem; border-radius: 50%; border: .04rem solid var(--hitam); font-weight: 700; font-size: .28rem; text-align: center; }
+.bulat button[aria-current] { background: var(--hitam); color: var(--putih); }
+.bulat .sudah:not([aria-current]) { background: var(--putih); }
+h1 { align-self: center; font-size: 1.45rem; max-width: 16.8rem; text-wrap: balance; }
+.jawab { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.jawab button { font: 400 1rem var(--display); text-align: center; color: var(--putih); background: var(--nila); transition: scale .15s; }
+.jawab .tipuan { background: var(--merah); }
+.jawab button:hover { scale: 1.015; }
+.jawab button:focus-visible { outline-color: var(--hitam); }
+.buka { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; padding: 0 .6rem; background: var(--putih); }
+.buka b { font: 400 .62rem/1.1 var(--display); }
+.buka p { margin-top: .14rem; font-size: .38rem; }
+.cap { padding: .14rem .4rem; border: .09rem solid; font: 400 .76rem var(--display); rotate: -5deg; color: var(--nila); }
+.cap.salah { color: var(--merah); }
+@keyframes cap { from { scale: 2; opacity: 0; } }
+.cap.ganti { animation: cap .28s cubic-bezier(.5, 0, .8, .4); }
+.buka > button { padding: .2rem .44rem; background: var(--hitam); color: var(--putih); font-weight: 600; font-size: .34rem; }
