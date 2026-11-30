@@ -6,7 +6,7 @@ CV.halaman = [
   { id: 'perjalanan',  nama: 'Perjalanan',  isi: 'Dari kuliah sampai sekarang' },
   { id: 'keahlian',    nama: 'Keahlian',    isi: 'Enam bidang yang ditekuni' },
   { id: 'penghargaan', nama: 'Penghargaan', isi: 'Prestasi dan sertifikasi' },
-  { id: 'narasumber',  nama: 'Narasumber',  isi: 'Riwayat pelatihan dan dampaknya' },
+  { id: 'narasumber',  nama: 'Narasumber',  isi: 'Narasumber, pelatih, dan juri' },
   { id: 'tulisan',     nama: 'Tulisan',     isi: 'Buku, jurnal, dan artikel' },
   { id: 'yukmain',     nama: 'Yuk Main',    isi: 'Semua karya inovasi di yukmain.id' },
   { id: 'penutup',     nama: 'Terhubung',   isi: 'Kode QR dan media sosial' }

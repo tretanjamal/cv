@@ -33,6 +33,7 @@ CV.kelompok = {
     [2026, '26–29 Agu', 'pusat', S, 'Bimbingan Teknis Daerah Digitalisasi Pembelajaran Tahap 1 Kab. Sumenep'],
     [2026, '19 Agu', 'sekolah', 'SMPN 1 Sampang', 'Workshop Peningkatan Kreativitas dalam Menyusun Konten Edukatif dan Praktik Baik di Kelas'],
     [2026, '9–10 Mei', 'sekolah', 'SMPN 1 Sampang', 'Workshop TIK: Pembuatan Poster, Presentasi, dan Video'],
+    [2026, '', 'organisasi', P, 'Juri Lomba Video Pembelajaran dengan Bantuan AI'],
 
     [2025, '20 Des', 'komunitas', K, 'Pembelajaran Bahasa Inggris yang Menyenangkan di Sekolah Dasar'],
     [2025, '10–12 Nov', 'dinas', D, 'Membuat Media Pembelajaran Inovatif Berbasis AI dengan Gemini'],

@@ -2,7 +2,7 @@
   var $ = function (id) { return document.getElementById(id); }, el = Halaman.el;
   var semua = CV.narasumber, petak = [], aktif = '';
 
-  $('judul').textContent = semua.length + ' sesi berbagi';
+  $('judul').textContent = semua.length + ' kegiatan';
   CV.dampak.forEach(function (d) {
     $('dampak').appendChild(el('div', '', null, [el('b', '', d.n), el('span', '', d.l)]));
   });
@@ -43,7 +43,7 @@
       var ya = cocok(p.data);
       p.tombol.classList.toggle('redup', !ya);
       hitung[p.tahun] = (hitung[p.tahun] || 0) + (ya ? 1 : 0);
-      p.label.textContent = ': ' + hitung[p.tahun] + ' sesi';
+      p.label.textContent = ': ' + hitung[p.tahun];
     });
     var terbaru = semua.find(cocok), milik = petak.find(function (p) { return p.data === terbaru; });
     rinci(terbaru, milik.tombol);

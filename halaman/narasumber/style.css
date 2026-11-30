@@ -7,7 +7,7 @@ h1 { font-size: .74rem; }
 .pilih { flex-wrap: nowrap; justify-content: space-between; gap: .08rem; }
 .pilih button { font-size: .25rem; padding: .1rem .24rem; white-space: nowrap; }
 
-/* Grafik satuan: satu kotak = satu pelatihan */
+/* Grafik satuan: satu kotak = satu kegiatan */
 .grafik { display: flex; align-items: end; gap: .55rem; border-bottom: .03rem solid var(--nila); }
 .tahun { display: grid; gap: .06rem; justify-items: start; }
 .tahun > span { font-size: .3rem; }
