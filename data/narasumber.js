@@ -19,6 +19,7 @@ CV.kelompok = {
     [2026, '23–27 Nov', 'pusat', 'Kemendikdasmen', 'Fasilitator Daerah PKGSD-MBI Kabupaten Sampang, Kloter Sreseh'],
     [2026, '23–24 Nov', 'pusat', 'BBPMP Jawa Timur dan Direktorat SD', 'Advokasi Program Hasil Terbaik Cepat Digitalisasi Pembelajaran dan Revitalisasi Satuan Pendidikan Jenjang SD'],
     [2026, '5–8 Nov', 'pusat', 'Kemendikdasmen', 'Training of Trainers Advokasi Program Hasil Terbaik Cepat Digitalisasi Pembelajaran Jenjang SD'],
+    [2026, 'Nov', 'organisasi', P, 'Juri Lomba Video Pembelajaran dengan Bantuan AI'],
     [2026, '31 Okt', 'sekolah', 'SMPN 1 Camplong', 'Workshop Digitalisasi Pembelajaran'],
     [2026, '24 Okt', 'organisasi', M, 'Pemanfaatan Papan Interaktif Digital'],
     [2026, 'Okt', 'organisasi', P, 'Pendampingan 3 Anugerah Guru Prima Kabupaten Sampang'],
@@ -33,7 +34,6 @@ CV.kelompok = {
     [2026, '26–29 Agu', 'pusat', S, 'Bimbingan Teknis Daerah Digitalisasi Pembelajaran Tahap 1 Kab. Sumenep'],
     [2026, '19 Agu', 'sekolah', 'SMPN 1 Sampang', 'Workshop Peningkatan Kreativitas dalam Menyusun Konten Edukatif dan Praktik Baik di Kelas'],
     [2026, '9–10 Mei', 'sekolah', 'SMPN 1 Sampang', 'Workshop TIK: Pembuatan Poster, Presentasi, dan Video'],
-    [2026, '', 'organisasi', P, 'Juri Lomba Video Pembelajaran dengan Bantuan AI'],
 
     [2025, '20 Des', 'komunitas', K, 'Pembelajaran Bahasa Inggris yang Menyenangkan di Sekolah Dasar'],
     [2025, '10–12 Nov', 'dinas', D, 'Membuat Media Pembelajaran Inovatif Berbasis AI dengan Gemini'],
