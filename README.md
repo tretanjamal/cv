@@ -26,9 +26,9 @@ Isian acara juga bisa dibawa lewat tautan:
 index.html?acara=Workshop+Digitalisasi&tempat=SMPN+1+Camplong&tanggal=31+Oktober+2026&halaman=sampul,yukmain,penutup
 ```
 
-## Memasang foto
+## Mengganti foto
 
-Simpan foto di `assets/img/foto.png` (tanpa latar, paling bagus) atau `assets/img/foto.jpg`. Selama belum ada, maskot Yuk Main yang tampil.
+Timpa `assets/img/foto.webp`. Bisa juga memakai `foto.png` atau `foto.jpg` setelah `foto.webp` dihapus. Bila tidak ada foto sama sekali, maskot Yuk Main yang tampil.
 
 ## Struktur
 

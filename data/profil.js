@@ -9,8 +9,8 @@ CV.profil = {
     'Fasilitator digitalisasi pembelajaran, Direktorat SD Kemendikdasmen',
     'Ketua Komunitas Belajar Bersama'
   ],
-  /* Berkas pertama yang ditemukan akan dipakai. PNG tanpa latar paling bagus. */
-  foto: ['assets/img/foto.png', 'assets/img/foto.jpg'],
+  /* Berkas pertama yang ditemukan akan dipakai. Tanpa latar (webp/png) paling bagus. */
+  foto: ['assets/img/foto.webp', 'assets/img/foto.png', 'assets/img/foto.jpg'],
   fotoCadangan: 'assets/img/yukmain/maskot-sapa.webp',
   /* Balon sapaan: berganti setiap foto atau maskot diketuk. */
   balon: ['Halo! Ketuk aku.', 'Assalamualaikum!', 'Hello, teachers!', 'Dâ’ remma kabhârrâ?', 'Siap belajar bareng?']
@@ -25,7 +25,7 @@ CV.kontak = {
   /* url boleh dikosongkan: teksnya tetap tampil, tetapi tidak bisa diklik. */
   sosial: [
     { nama: 'Instagram', teks: '@tretanjamal', url: 'https://www.instagram.com/tretanjamal' },
-    { nama: 'YouTube', teks: 'Tretan Jamal', url: '' },
+    { nama: 'YouTube', teks: '@tretanjamalkbb', url: 'https://www.youtube.com/@tretanjamalkbb' },
     { nama: 'Blog', teks: 'tretanjamal.blogspot.com', url: 'https://tretanjamal.blogspot.com' }
   ]
 };

@@ -56,7 +56,10 @@ window.Halaman = (function () {
       a.textContent = 'Buka di panggung';
       document.querySelector('.layar').appendChild(a);
     }
-    kirim({ tipe: 'siap', id: o.id });
+    /* Tunggu huruf siap (paling lama 2,5 detik) agar judul tidak sempat kosong. */
+    var lapor = function () { kirim({ tipe: 'siap', id: o.id }); };
+    var huruf = document.fonts ? Promise.all([document.fonts.load('1em "Dela Gothic One"'), document.fonts.load('1em "Atkinson Hyperlegible Next"')]) : Promise.resolve();
+    Promise.race([huruf, new Promise(function (r) { setTimeout(r, 2500); })]).then(lapor, lapor);
   }
 
   /* Membuat elemen: el('p', 'kelas', 'teks', [anak]) */
