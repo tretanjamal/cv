@@ -79,7 +79,7 @@ Dela Gothic One dan Atkinson Hyperlegible Next: SIL Open Font License (teks lise
 
 Peramban menyimpan salinan berkas sampai 10 menit. Setiap mengubah CSS, JS, HTML, atau isi `data/`:
 
-1. Ganti semua `?v=8` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
+1. Ganti semua `?v=9` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
 2. Tulis angka yang sama di `versi.txt`.
 
 CV yang sudah terbuka di perangkat memeriksa `versi.txt` setiap kali dibuka. Bila angkanya lebih baru, CV memuat ulang dirinya sekali, jadi perubahan langsung tampil.

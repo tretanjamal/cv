@@ -1,5 +1,5 @@
 /* Dasar untuk setiap halaman di folder halaman/. */
-@import url('token.css?v=8');
+@import url('token.css?v=9');
 
 html, body { height: 100%; overflow: hidden; background: var(--nila-tua); }
 

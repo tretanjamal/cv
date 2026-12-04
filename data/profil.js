@@ -18,6 +18,7 @@ CV.profil = {
 
 CV.kontak = {
   qr: [
+    { nama: 'WhatsApp', teks: '0823-3273-4002', url: 'https://wa.me/6282332734002', isi: 'Chat langsung' },
     { nama: 'Yuk Main', teks: 'yukmain.id', url: 'https://yukmain.id', isi: 'Game edukasi gratis' },
     { nama: 'Linktree', teks: 'linktr.ee/tretanjamal', url: 'https://linktr.ee/tretanjamal', isi: 'Portofolio digital' },
     { nama: 'Komunitas', teks: 's.id/kbbpmm', url: 'https://s.id/kbbpmm', isi: 'Belajar Bersama di Ruang GTK' }
