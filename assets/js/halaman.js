@@ -41,6 +41,8 @@ window.Halaman = (function () {
     if (!didalamPanggung || e.source !== window.parent || !d || d.cv !== 1) return;
     if (d.tipe === 'langkah') langkah(d.arah);
     if (d.tipe === 'acara' && opsi.acara) opsi.acara(d.acara);
+    /* Datang lewat tombol mundur: mulai dari langkah terakhir, seperti slide presentasi. */
+    if (d.tipe === 'masuk' && d.arah < 0 && opsi.akhir) opsi.akhir();
   });
 
   function mulai(o) {

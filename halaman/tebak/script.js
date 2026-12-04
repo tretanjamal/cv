@@ -50,5 +50,5 @@
   $('lanjut').addEventListener('click', function () { if (!langkah(1)) Halaman.pindah(1); });
 
   tampil(0);
-  Halaman.mulai({ id: 'tebak', langkah: langkah });
+  Halaman.mulai({ id: 'tebak', langkah: langkah, akhir: function () { tampil(CV.tebak.length - 1); buka(); } });
 })();

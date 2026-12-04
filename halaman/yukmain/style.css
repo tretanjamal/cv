@@ -33,6 +33,7 @@ h1 { font-size: .72rem; line-height: 1.12; text-wrap: balance; }
 .bar a, .bar button { padding: .08rem .3rem; border: .03rem solid var(--putih); border-radius: .5rem; font-weight: 600; color: inherit; text-decoration: none; }
 .bar a:hover, .bar button:hover { background: var(--putih); color: var(--ungu); }
 .petunjuk { padding: .06rem .22rem; border-radius: .5rem; background: var(--kuning); color: var(--hitam); font-size: .24rem; font-weight: 600; }
+.demo:focus { outline: none; }
 .demo iframe { width: 100%; height: 100%; border: 0; }
 
 .qr-besar { position: absolute; inset: 0 0 .78rem; z-index: 3; width: 100%; display: grid; place-content: center; justify-items: center; gap: .16rem; background: var(--kuning); color: var(--hitam); }

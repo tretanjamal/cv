@@ -70,7 +70,8 @@
     });
   }
 
-  async function buka(id, awal) {
+  /* arah diisi bila datang dari tombol maju atau mundur (bukan lompat lewat menu). */
+  async function buka(id, awal, arah) {
     if (sibuk || id === kini || acara.halaman.indexOf(id) < 0) return;
     sibuk = true;
     var balik = kini && acara.halaman.indexOf(id) < acara.halaman.indexOf(kini);
@@ -80,6 +81,7 @@
     if (!awal) await gerakTirai(true);
     await muatHalaman(id);
     kirim({ tipe: 'acara', acara: { acara: acara.acara, tempat: acara.tempat, tanggal: acara.tanggal } });
+    kirim({ tipe: 'masuk', arah: arah || 1 });
     await tunggu(60);
     if (!awal) await gerakTirai(false);
     bingkai.title = info(id).nama;
@@ -91,7 +93,7 @@
   function pindah(arah) {
     if (sibuk) { tunda = function () { pindah(arah); }; return; }
     var tujuan = acara.halaman[acara.halaman.indexOf(kini) + arah];
-    if (tujuan) buka(tujuan);
+    if (tujuan) buka(tujuan, false, arah);
   }
 
   /* Halaman boleh memakai tekanan lebih dulu (misalnya membuka jawaban),

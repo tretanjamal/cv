@@ -1,5 +1,6 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); }, el = Halaman.el, Y = CV.yukmain;
+  var sudahQr = false, jagaSampai = 0;
   var jenis = { gim: 'Game edukasi', mpi: 'Media interaktif', lab: 'Lab maya' };
 
   Y.angka.forEach(function (a) {
@@ -13,11 +14,17 @@
     $('tabBaru').href = url;
     $('alamat').textContent = url.replace(/^https:\/\/|\/$/g, '');
     $('demo').hidden = false;
-    $('tutupDemo').focus();
+    jagaSampai = Date.now() + 8000;
+    $('demo').focus();
+  }
+
+  function tampilQr() {
+    $('qrBesar').hidden = false;
+    $('qrBesar').focus();
   }
 
   function tutup() {
-    if (!$('qrBesar').hidden) { $('qrBesar').hidden = true; $('besarQr').focus(); return true; }
+    if (!$('qrBesar').hidden) { $('qrBesar').hidden = true; sudahQr = true; $('besarQr').focus(); return true; }
     if ($('demo').hidden) return false;
     $('demo').hidden = true;
     $('petunjuk').hidden = true;
@@ -41,19 +48,45 @@
   /* Selama situs di dalam demo yang dipilih, tombol pointer masuk ke situs itu
      dan tidak sampai ke CV. Beri tahu penyaji cara mengembalikannya. */
   window.addEventListener('blur', function () {
-    setTimeout(function () { $('petunjuk').hidden = $('demo').hidden || document.activeElement !== $('situs'); });
+    setTimeout(function () {
+      var diSitus = !$('demo').hidden && document.activeElement === $('situs');
+      /* Situs Yuk Main merebut fokus saat selesai dimuat. Ambil kembali,
+         agar tombol Next berikutnya tetap sampai ke CV. */
+      if (diSitus && Date.now() < jagaSampai) { $('demo').focus(); return; }
+      $('petunjuk').hidden = !diSitus;
+    });
+  });
+  $('situs').addEventListener('load', function () {
+    if (!$('demo').hidden) jagaSampai = Date.now() + 2500;
   });
   window.addEventListener('focus', function () { $('petunjuk').hidden = true; });
 
   $('buka').addEventListener('click', function () { buka(Y.url); });
   $('tutupDemo').addEventListener('click', tutup);
-  $('besarQr').addEventListener('click', function () { $('qrBesar').hidden = false; $('qrBesar').focus(); });
+  $('besarQr').addEventListener('click', tampilQr);
   $('qrBesar').addEventListener('click', tutup);
+
+  /* Urutan Next: tampilkan QR, tutup QR, buka Yuk Main, lalu pindah halaman.
+     Previous menempuh urutan yang sama dari belakang. */
+  function langkah(arah) {
+    var qrTerbuka = !$('qrBesar').hidden, demoTerbuka = !$('demo').hidden;
+    if (arah > 0) {
+      if (demoTerbuka) return false;
+      if (qrTerbuka) return tutup();
+      if (sudahQr) buka(Y.url); else tampilQr();
+      return true;
+    }
+    if (demoTerbuka) return tutup();
+    if (qrTerbuka) { tutup(); sudahQr = false; return true; }
+    if (sudahQr) { tampilQr(); return true; }
+    return false;
+  }
 
   Halaman.mulai({
     id: 'yukmain',
     tutup: tutup,
-    /* Tombol maju atau mundur menutup demo lebih dulu. */
-    langkah: tutup
+    langkah: langkah,
+    /* Datang dari halaman sesudahnya: QR sudah lewat, Yuk Main belum dibuka. */
+    akhir: function () { sudahQr = true; }
   });
 })();

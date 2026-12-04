@@ -27,5 +27,5 @@
   }
 
   tampil(0);
-  Halaman.mulai({ id: 'perjalanan', langkah: langkah });
+  Halaman.mulai({ id: 'perjalanan', langkah: langkah, akhir: function () { tampil(CV.perjalanan.length - 1); } });
 })();
