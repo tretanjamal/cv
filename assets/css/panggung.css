@@ -1,5 +1,5 @@
 /* Panggung: bingkai 16:9, tirai, lintasan karapan, dan kotak dialog. */
-@import url('token.css?v=9');
+@import url('token.css?v=10');
 
 html, body { height: 100%; overflow: hidden; background: var(--nila-tua); }
 body { display: grid; place-items: center; font: 400 .3rem/1.35 var(--teks); color: var(--hitam); }
