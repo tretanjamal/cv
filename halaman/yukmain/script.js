@@ -20,6 +20,7 @@
     if (!$('qrBesar').hidden) { $('qrBesar').hidden = true; $('besarQr').focus(); return true; }
     if ($('demo').hidden) return false;
     $('demo').hidden = true;
+    $('petunjuk').hidden = true;
     $('situs').src = 'about:blank';
     $('buka').focus();
     return true;
@@ -36,6 +37,13 @@
       $('game').appendChild(b);
     });
   });
+
+  /* Selama situs di dalam demo yang dipilih, tombol pointer masuk ke situs itu
+     dan tidak sampai ke CV. Beri tahu penyaji cara mengembalikannya. */
+  window.addEventListener('blur', function () {
+    setTimeout(function () { $('petunjuk').hidden = $('demo').hidden || document.activeElement !== $('situs'); });
+  });
+  window.addEventListener('focus', function () { $('petunjuk').hidden = true; });
 
   $('buka').addEventListener('click', function () { buka(Y.url); });
   $('tutupDemo').addEventListener('click', tutup);

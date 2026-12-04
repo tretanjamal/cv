@@ -23,20 +23,16 @@ window.Halaman = (function () {
     pindah(arah);
   }
 
-  function arahTombol(e) {
-    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) return 1;
-    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) return -1;
-    return 0;
-  }
-
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    if ((e.key === ' ' || e.key === 'Enter') && t.closest('button, a')) return;
-    var arah = arahTombol(e);
-    if (arah) { e.preventDefault(); langkah(arah); return; }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+    if (Arah.milikTombol(e)) return;
+    var arah = Arah.dari(e);
+    if (arah) { e.preventDefault(); if (!e.repeat) langkah(arah); return; }
     if (e.key === 'Escape' && opsi.tutup && opsi.tutup()) return;
+    /* F5 dari pointer jangan memuat ulang panggung. */
+    if (e.key === 'F5' && didalamPanggung) e.preventDefault();
     kirim({ tipe: 'tombol', key: e.key });
   });
 

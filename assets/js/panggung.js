@@ -4,7 +4,7 @@
   var bingkai = $('bingkai'), tirai = $('tirai'), pelari = $('pelari'), pos = $('pos'), jeda = $('jeda');
   var daftar = $('daftar'), atur = $('atur'), form = $('formAcara'), centang = $('centang');
   var acara = Acara.muat();
-  var kini = null, sibuk = false, saatSiap = null, hentiLari = 0;
+  var kini = null, sibuk = false, saatSiap = null, hentiLari = 0, tunda = null;
   var hemat = matchMedia('(prefers-reduced-motion: reduce)');
 
   function info(id) { return CV.halaman.find(function (h) { return h.id === id; }); }
@@ -84,11 +84,21 @@
     if (!awal) await gerakTirai(false);
     bingkai.title = info(id).nama;
     sibuk = false;
+    /* Tekanan pointer selama tirai bergerak dijalankan sesudahnya, tidak hilang. */
+    if (tunda) { var t = tunda; tunda = null; t(); }
   }
 
   function pindah(arah) {
+    if (sibuk) { tunda = function () { pindah(arah); }; return; }
     var tujuan = acara.halaman[acara.halaman.indexOf(kini) + arah];
     if (tujuan) buka(tujuan);
+  }
+
+  /* Halaman boleh memakai tekanan lebih dulu (misalnya membuka jawaban),
+     baru pindah halaman bila langkahnya sudah habis. */
+  function langkah(arah) {
+    if (sibuk) { tunda = function () { langkah(arah); }; return; }
+    kirim({ tipe: 'langkah', arah: arah });
   }
 
   /* ---------- pintasan ---------- */
@@ -113,7 +123,8 @@
 
   function tombol(key) {
     var k = key.toLowerCase();
-    if (k === 'f') layarPenuh();
+    /* F5: tombol "mulai tayang" pada banyak pointer. Dipakai untuk layar penuh, bukan memuat ulang. */
+    if (k === 'f' || k === 'f5') layarPenuh();
     else if (k === 'm') bukaDaftar();
     else if (k === 'a') bukaAtur();
     else if (k === 'b' || k === '.') { jeda.hidden = !jeda.hidden; if (!jeda.hidden) jeda.focus(); }
@@ -127,14 +138,15 @@
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || daftar.open || atur.open) return;
     if (!pembuka.hidden) {
-      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
-      if (['ArrowRight', 'PageDown', ' ', 'Enter', 'f', 'F'].indexOf(e.key) >= 0) { e.preventDefault(); mulai(true); }
+      if (Arah.milikTombol(e)) return;
+      if (Arah.dari(e) > 0 || ['f', 'F', 'F5'].indexOf(e.key) >= 0) { e.preventDefault(); mulai(true); }
       return;
     }
     if (!jeda.hidden) { e.preventDefault(); jeda.hidden = true; return; }
-    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
-    var arah = ['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0 ? 1 : ['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0 ? -1 : 0;
-    if (arah) { e.preventDefault(); if (!sibuk) kirim({ tipe: 'langkah', arah: arah }); }
+    if (Arah.milikTombol(e)) return;
+    var arah = Arah.dari(e);
+    /* Tombol yang ditahan mengirim tekanan berulang: cukup dihitung sekali. */
+    if (arah) { e.preventDefault(); if (!e.repeat) langkah(arah); }
     else if (tombol(e.key)) e.preventDefault();
   });
 

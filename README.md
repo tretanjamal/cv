@@ -10,15 +10,17 @@ Perkenalan narasumber berukuran 16:9 untuk layar, proyektor, dan papan interakti
 
 | Tombol | Fungsi |
 | --- | --- |
-| `→` `Spasi` `PageDown` | Maju (juga tombol maju pada clicker) |
-| `←` `PageUp` | Mundur |
+| `PageDown` `→` `↓` `Spasi` `Enter` `N` | Maju (tombol Next pada pointer) |
+| `PageUp` `←` `↑` `Backspace` `P` | Mundur (tombol Previous pada pointer) |
 | `1` sampai `9` | Langsung ke halaman tertentu |
 | `Home` `End` | Halaman pertama, halaman terakhir |
 | `M` | Daftar halaman |
 | `A` | Atur acara |
 | `B` atau `.` | Layar jeda |
-| `F` | Masuk atau keluar layar penuh |
+| `F` `F5` | Masuk atau keluar layar penuh (`F5` adalah tombol mulai tayang pada pointer, tidak memuat ulang) |
 | `Esc` | Tutup demo, QR, atau daftar |
+
+Pointer presentasi (clicker) dikenali tanpa pengaturan, apa pun mereknya, selama ia mengirim salah satu tombol di atas. Di halaman yang punya langkah (Tebak, Perjalanan), tombol Next membuka langkah berikutnya dulu, baru pindah halaman setelah langkahnya habis. Tekanan saat tirai masih bergerak tetap dijalankan. Bila demo Yuk Main sedang diklik, tombol pointer masuk ke situs itu: klik di luar situs atau tekan Tutup agar pointer aktif lagi.
 
 Isian acara juga bisa dibawa lewat tautan:
 
@@ -67,4 +69,4 @@ Dela Gothic One dan Atkinson Hyperlegible Next: SIL Open Font License (teks lise
 1. Push ke repo `cv`.
 2. Di repo `yukmain`, tab Actions, jalankan **Terbitkan Yuk Main** (atau tunggu pukul 03.00 WIB).
 
-Yuk Main menyimpan salinan CSS dan JS di perangkat pengunjung. Setiap mengubah CSS, JS, atau isi `data/`, ganti semua `?v=5` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
+Yuk Main menyimpan salinan CSS dan JS di perangkat pengunjung. Setiap mengubah CSS, JS, atau isi `data/`, ganti semua `?v=6` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
