@@ -77,4 +77,9 @@ Dela Gothic One dan Atkinson Hyperlegible Next: SIL Open Font License (teks lise
 1. Push ke repo `cv`.
 2. Di repo `yukmain`, tab Actions, jalankan **Terbitkan Yuk Main** (atau tunggu pukul 03.00 WIB).
 
-Yuk Main menyimpan salinan CSS dan JS di perangkat pengunjung. Setiap mengubah CSS, JS, atau isi `data/`, ganti semua `?v=7` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
+Peramban menyimpan salinan berkas sampai 10 menit. Setiap mengubah CSS, JS, HTML, atau isi `data/`:
+
+1. Ganti semua `?v=8` di `index.html`, `halaman/*/index.html`, dan `@import` pada `assets/css` menjadi angka berikutnya.
+2. Tulis angka yang sama di `versi.txt`.
+
+CV yang sudah terbuka di perangkat memeriksa `versi.txt` setiap kali dibuka. Bila angkanya lebih baru, CV memuat ulang dirinya sekali, jadi perubahan langsung tampil.

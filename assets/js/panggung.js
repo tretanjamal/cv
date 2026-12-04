@@ -6,6 +6,20 @@
   var acara = Acara.muat();
   var kini = null, sibuk = false, saatSiap = null, hentiLari = 0, tunda = null;
   var hemat = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Versi yang sedang berjalan, dibaca dari ?v= pada tag skrip ini. */
+  var VERSI = document.currentScript ? new URL(document.currentScript.src).searchParams.get('v') : null;
+
+  /* Peramban boleh menyimpan index.html sampai 10 menit. Bila versi.txt di server
+     sudah lebih baru, ambil index.html terbaru lalu muat ulang sekali. */
+  if (VERSI && /^https?:$/.test(location.protocol)) {
+    fetch('versi.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (baru) {
+      baru = (baru || '').trim();
+      var kunci = 'cv-muat-ulang-' + baru;
+      if (!/^\d+$/.test(baru) || baru === VERSI || sessionStorage.getItem(kunci)) return;
+      sessionStorage.setItem(kunci, '1');
+      return fetch(location.pathname, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () { /* luring: tetap pakai versi yang ada */ });
+  }
 
   function info(id) { return CV.halaman.find(function (h) { return h.id === id; }); }
   function tunggu(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -64,7 +78,8 @@
     return new Promise(function (selesai) {
       var batas = setTimeout(selesai, 4000);
       saatSiap = function (siap) { if (siap === id) { clearTimeout(batas); saatSiap = null; selesai(); } };
-      var url = new URL('halaman/' + id + '/index.html', location.href).href.split('#')[0];
+      /* ?v= agar peramban tidak memakai halaman lama dari cache sesudah CV diperbarui. */
+      var url = new URL('halaman/' + id + '/index.html', location.href).href.split(/[?#]/)[0] + (VERSI ? '?v=' + VERSI : '');
       /* replace agar tombol Kembali peramban tidak menumpuk riwayat bingkai. */
       bingkai.contentWindow.location.replace(url);
     });
